@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVERT // Hand Mask Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage"></canvas>
+
+    <!-- Hidden media elements for webcam / uploaded video -->
+    <video id="sourceVideo" playsinline muted></video>
+    <input type="file" id="videoUpload" accept="video/*" hidden />
+
+    <!-- Minimal Top HUD -->
+    <header class="topbar" id="topbar">
+      <div class="pill">
+        <span class="dot" id="statusDot"></span>
+        <span class="brand">INVERT // HAND MASK</span>
+        <span class="sep"></span>
+        <span class="badge" id="clutchBadge">IDLE</span>
+        <span class="status-text" id="statusText">READY</span>
+      </div>
+
+      <div class="pill stats">
+        <span class="stats-readout">
+          <span id="handsStat">HANDS: 0</span>
+          <span class="sep"></span>
+          <span id="fpsStat">FPS: --</span>
+        </span>
+        <button class="icon-btn" id="toggleHudBtn" title="Sembunyikan/Tampilkan Kontrol (H)">H</button>
+      </div>
+    </header>
+
+    <!-- Startup Overlay -->
+    <div class="overlay" id="startOverlay">
+      <div class="card">
+        <div class="kicker">WEBGL GLSL + MEDIAPIPE HAND TRACKING</div>
+        <h1>Inverted Hand Square<br />&amp; Live Video Mask</h1>
+        <p>
+          Dekatkan kedua tangan / tempelkan jari dulu untuk mengaktifkan, lalu tarik
+          membentuk <strong>Segitiga</strong>, <strong>Kotak</strong>, atau putar jadi
+          <strong>Jam Pasir</strong>.
+        </p>
+
+        <div class="effect-preview-grid">
+          <div class="ep-item"><span>1</span><b>Inverted</b><small>Negative Violet Mask</small></div>
+          <div class="ep-item"><span>2</span><b>Thermal</b><small>Iridescent Neon</small></div>
+          <div class="ep-item"><span>3</span><b>Glass</b><small>Refraction + Bevel</small></div>
+          <div class="ep-item"><span>4</span><b>Electric</b><small>Solarize Glitch</small></div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-primary" id="startCamBtn">Aktifkan Kamera</button>
+          <button class="btn-secondary" id="uploadVideoBtn">Upload Video</button>
+          <button class="btn-secondary" id="startDemoBtn">Coba Simulasi</button>
+        </div>
+        <div class="error-note" id="errorNote"></div>
+      </div>
+    </div>
+
+    <!-- Minimal Bottom Floating Glass Dock -->
+    <aside class="dock" id="controlDock">
+      <div class="dock-group">
+        <span class="dock-label">EFEK (1-4)</span>
+        <div class="seg-group" id="effectButtons">
+          <button class="seg active" data-effect="0">1. Inverted</button>
+          <button class="seg" data-effect="1">2. Thermal</button>
+          <button class="seg" data-effect="2">3. Glass</button>
+          <button class="seg" data-effect="3">4. Electric</button>
+        </div>
+      </div>
+
+      <div class="dock-group">
+        <span class="dock-label">TRIGGER</span>
+        <div class="seg-group" id="triggerButtons">
+          <button class="seg active" data-trigger="touch">Touch-to-Pull</button>
+          <button class="seg" data-trigger="auto">Auto</button>
+        </div>
+      </div>
+
+      <div class="dock-group">
+        <span class="dock-label">SOURCE</span>
+        <div class="seg-group" id="sourceButtons">
+          <button class="seg" data-source="camera">Kamera</button>
+          <button class="seg" data-source="upload">Upload</button>
+          <button class="seg" data-source="sim">Simulasi</button>
+        </div>
+      </div>
+
+      <div class="dock-group">
+        <label class="chip-toggle">
+          <input type="checkbox" id="dotsToggle" />
+          <span>Titik Jari</span>
+        </label>
+      </div>
+
+      <div class="dock-group dock-actions">
+        <button class="act-btn" id="resetBtn" title="Reset Clutch (Space)">Reset</button>
+        <button class="act-btn act-rec" id="recordBtn" title="Record Video (R)">● Rec</button>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
